@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archivos Digitales</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div>
+        <h1 class="topbar-title">Archivos Digitales</h1>
+        <p class="topbar-subtitle">Areli Ismerai Alejo Gines</p>
+      </div>
+    </div>
+
+    <div class="topbar-search">
+      <input
+        type="search"
+        id="search-input"
+        class="form-control search-field"
+        placeholder="Buscar documento por nombre o tipo..."
+        aria-label="Buscar documento"
+      />
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="logout-btn" class="btn btn-outline-danger btn-sm">
+        Cerrar sesión
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar-panel">
+      <div class="sidebar-heading">
+        <span>Carpetas</span>
+      </div>
+
+      <div id="folder-list" class="folder-menu">
+        <button type="button" class="folder-btn active-folder" data-folder="ALL">
+          Todos los documentos
+        </button>
+        <button type="button" class="folder-btn" data-folder="Documentos Privados">
+          Documentos Privados
+        </button>
+        <button type="button" class="folder-btn" data-folder="Cursos de Actualización">
+          Cursos de Actualización
+        </button>
+        <button type="button" class="folder-btn" data-folder="Documentos Académicos">
+          Documentos Académicos
+        </button>
+        <button type="button" class="folder-btn" data-folder="Documentos Familiares">
+          Documentos Familiares
+        </button>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <div class="content-card">
+        <div class="content-header">
+          <div class="content-title-group">
+            <h2 id="current-folder-title">Todos los documentos</h2>
+          </div>
+        </div>
+
+        <section class="main-form-box mb-4">
+          <h3 class="h6 fw-bold mb-3">Agregar o editar documento</h3>
+          <form id="doc-form" class="row g-3 align-items-end">
+            <div class="col-12 col-md-6 col-lg-3">
+              <label for="doc-name" class="form-label">Nombre del documento</label>
+              <input
+                type="text"
+                id="doc-name"
+                class="form-control"
+                placeholder="Ej. INE frontal"
+                required
+              />
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <label for="doc-type" class="form-label">Tipo de documento</label>
+              <select id="doc-type" class="form-select" required>
+                <option value="" selected disabled>Selecciona el tipo</option>
+                <option value="INE">INE</option>
+                <option value="CURP">CURP</option>
+                <option value="ACTA DE NACIMIENTO">ACTA DE NACIMIENTO</option>
+                <option value="CURSOS">CURSOS</option>
+                <option value="CV">CV</option>
+                <option value="TÍTULOS">TÍTULOS</option>
+                <option value="CEDULAS PROFESIONALES">CEDULAS PROFESIONALES</option>
+                <option value="RECIBOS DE LUZ">RECIBOS DE LUZ</option>
+                <option value="RECIBOS DE TELÉFONO">RECIBOS DE TELÉFONO</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-2">
+              <label for="doc-folder" class="form-label">Carpeta</label>
+              <select id="doc-folder" class="form-select" required>
+                <option value="Documentos Privados">Documentos Privados</option>
+                <option value="Cursos de Actualización">Cursos de Actualización</option>
+                <option value="Documentos Académicos">Documentos Académicos</option>
+                <option value="Documentos Familiares">Documentos Familiares</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-2">
+              <label for="doc-file" class="form-label">Archivo o foto</label>
+              <input
+                type="file"
+                id="doc-file"
+                class="form-control"
+                accept="image/*,.pdf,.doc,.docx"
+              />
+            </div>
+
+            <div class="col-12 col-lg-2">
+              <button type="submit" id="doc-submit-btn" class="btn btn-save w-100">
+                Guardar
+              </button>
+            </div>
+          </form>
+
+          <div id="status-msg" class="mt-2 small fw-semibold"></div>
+        </section>
+
+        <div id="docs-container" class="docs-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
